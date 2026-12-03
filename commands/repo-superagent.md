@@ -1,10 +1,11 @@
 ---
-description: Poll GitHub for @superagent requests and work them in a dry-run worktree
-allowed-tools: Bash, Read, Write, Edit, Grep, Glob
-argument-hint: poll | list | work <id> | filter "text" --user NAME
+description: Poll GitHub for @superagent requests and work them as tracked items
+allowed-tools: Agent, Bash, Read, Write, Edit, Glob, Grep
+argument-hint: init | poll | list [--state S] | show <id> | work <id> [--exec CMD] [--ship] | resolve <id> [--ok] [--note N] | dryrun-list | filter --text T --user U
 ---
 
 Invoke the `repo-superagent` skill with this input: **$ARGUMENTS**
 
-Empty args: `list` work items. First run: `init` then edit the allowlist
-before any `poll`.
+Empty args: run `poll`, then `list` and report new items in one line each
+(state, repo, requester). Do not start working items without the operator
+picking one.
